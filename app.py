@@ -12,7 +12,7 @@ st.markdown("Interactive machine learning model for grid load and renewable ener
 
 @st.cache_data
 def load_and_train():
-    folder_path = r'Data'  # Looks in current directory
+    folder_path = "Data"  # Looks in current directory
     excel_files = glob.glob(os.path.join(folder_path, "*.xlsx"))
     
     all_dfs = []
