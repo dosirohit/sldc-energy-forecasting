@@ -105,6 +105,20 @@ input_data = pd.DataFrame([latest_row[feature_cols]])
 # Make Predictions
 pred_w = model_wind.predict(input_data)[0]
 pred_s = model_solar.predict(input_data)[0]
+# Forecast Date
+latest_date = df_clean.index.max()
+forecast_date = latest_date + pd.Timedelta(days=1)
+colA, colB = st.columns(2)
+
+with colA:
+    st.success(
+        f"📊 Latest Data: {latest_date.strftime('%d-%b-%Y')}"
+    )
+
+with colB:
+    st.info(
+        f"🔮 Forecast For: {forecast_date.strftime('%d-%b-%Y')}"
+    )
 
 col1, col2 = st.columns(2)
 with col1:
